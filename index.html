@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Avodo Company — Future AX Company</title>
+
+<meta name="description"
+content="Avodo Company — Future AX Company. AI technology, digital services and innovative projects.">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --navy: #071b4d;
+    --navy2: #0c286b;
+    --lime: #c8ff45;
+    --lime2: #ddff83;
+    --white: #ffffff;
+    --gray: #f4f5f0;
+    --darkgray: #777b82;
+    --black: #111318;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Inter", Arial, sans-serif;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 82px;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(16px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(7,27,77,0.08);
+}
+
+.nav {
+    height: 100%;
+    max-width: 1500px;
+    margin: auto;
+    padding: 0 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    color: var(--navy);
+}
+
+.logo span {
+    color: #76a900;
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 38px;
+}
+
+.nav-menu > a,
+.nav-dropdown > span {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .3px;
+    cursor: pointer;
+    position: relative;
+}
+
+.nav-menu > a:hover,
+.nav-dropdown > span:hover {
+    color: #76a900;
+}
+
+.nav-dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 30px;
+    left: -18px;
+
+    background: var(--navy);
+    color: white;
+
+    min-width: 180px;
+    padding: 12px 0;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: .25s ease;
+}
+
+.nav-dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 12px 18px;
+    font-size: 12px;
+}
+
+.dropdown-menu a:hover {
+    background: var(--lime);
+    color: var(--navy);
+}
+
+.menu-button {
+    display: none;
+    border: 0;
+    background: transparent;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 100vh;
+    background: var(--navy);
+    color: white;
+
+    display: flex;
+    align-items: center;
+
+    position: relative;
+    overflow: hidden;
+
+    padding: 130px 7vw 90px;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+
+    width: 700px;
+    height: 700px;
+
+    background: var(--lime);
+
+    border-radius: 50%;
+
+    right: -270px;
+    top: -230px;
+
+    opacity: .95;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+
+    width: 400px;
+    height: 400px;
+
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 50%;
+
+    right: 80px;
+    bottom: -220px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1050px;
+}
+
+.hero-small {
+    color: var(--lime);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    margin-bottom: 28px;
+}
+
+.hero h1 {
+    font-size: clamp(60px, 9vw, 150px);
+    line-height: .86;
+    letter-spacing: -8px;
+    font-weight: 900;
+}
+
+.hero h1 span {
+    color: var(--lime);
+}
+
+.hero-description {
+    margin-top: 42px;
+    font-size: 18px;
+    line-height: 1.7;
+    color: rgba(255,255,255,.75);
+    max-width: 600px;
+}
+
+.hero-scroll {
+    position: absolute;
+    bottom: 35px;
+    left: 7vw;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* =========================
+   SECTION COMMON
+========================= */
+
+.section {
+    padding: 120px 7vw;
+}
+
+.section-header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+
+    margin-bottom: 55px;
+}
+
+.section-label {
+    color: #76a900;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    color: var(--navy);
+    font-size: clamp(42px, 6vw, 82px);
+    line-height: .95;
+    letter-spacing: -4px;
+    font-weight: 900;
+}
+
+.more {
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+/* =========================
+   NEWS
+========================= */
+
+.news {
+    background: var(--gray);
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: #dfe1da;
+}
+
+.news-card {
+    background: white;
+    min-height: 330px;
+    padding: 34px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    transition: .3s ease;
+    cursor: pointer;
+}
+
+.news-card:hover {
+    background: var(--navy);
+    color: white;
+    transform: translateY(-5px);
+}
+
+.news-category {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.news-card h3 {
+    font-size: 23px;
+    line-height: 1.35;
+    letter-spacing: -1px;
+}
+
+.news-date {
+    font-size: 11px;
+    opacity: .55;
+}
+
+/* =========================
+   SERVICES
+========================= */
+
+.services {
+    background: white;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.service-card {
+    min-height: 320px;
+    padding: 30px;
+
+    border-top: 1px solid #dfe1da;
+    border-right: 1px solid #dfe1da;
+
+    position: relative;
+    overflow: hidden;
+
+    transition: .3s ease;
+}
+
+.service-card:hover {
+    background: var(--lime);
+}
+
+.service-number {
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.service-card h3 {
+    position: absolute;
+    left: 30px;
+    bottom: 62px;
+
+    font-size: 28px;
+    letter-spacing: -1.5px;
+}
+
+.service-card p {
+    position: absolute;
+    left: 30px;
+    right: 30px;
+    bottom: 28px;
+
+    font-size: 12px;
+    line-height: 1.6;
+    color: #656970;
+}
+
+/* =========================
+   PROJECTS
+========================= */
+
+.projects {
+    background: var(--navy);
+    color: white;
+}
+
+.projects .section-title {
+    color: white;
+}
+
+.projects .section-label {
+    color: var(--lime);
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3px;
+}
+
+.project-card {
+    min-height: 280px;
+    padding: 35px;
+
+    background: #0d2a68;
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    transition: .3s ease;
+}
+
+.project-card:hover {
+    background: var(--lime);
+    color: var(--navy);
+}
+
+.project-card h3 {
+    font-size: 30px;
+    letter-spacing: -1.5px;
+}
+
+.project-card p {
+    font-size: 13px;
+    opacity: .7;
+    line-height: 1.6;
+}
+
+.project-arrow {
+    position: absolute;
+    top: 30px;
+    right: 32px;
+    font-size: 25px;
+}
+
+/* =========================
+   ESG
+========================= */
+
+.esg {
+    background: var(--lime);
+}
+
+.esg-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+}
+
+.esg-card {
+    background: white;
+    padding: 40px;
+    min-height: 250px;
+}
+
+.esg-card h3 {
+    color: var(--navy);
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.esg-card p {
+    color: #60646b;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+/* =========================
+   IR
+========================= */
+
+.ir {
+    background: #f6f7f4;
+}
+
+.ir-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+}
+
+.ir-box {
+    background: white;
+    padding: 50px;
+    min-height: 250px;
+}
+
+.ir-box h3 {
+    color: var(--navy);
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.ir-box p {
+    color: #656970;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.ir-button {
+    display: inline-block;
+    margin-top: 25px;
+
+    padding: 13px 22px;
+
+    background: var(--navy);
+    color: white;
+
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.ir-button:hover {
+    background: var(--lime);
+    color: var(--navy);
+}
+
+/* =========================
+   COMPANY
+========================= */
+
+.company {
+    background: white;
+}
+
+.company-content {
+    max-width: 1000px;
+}
+
+.company-content p {
+    margin-top: 35px;
+    font-size: 22px;
+    line-height: 1.7;
+    color: #555b63;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: var(--navy);
+    color: white;
+    padding: 70px 7vw 35px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+}
+
+.footer-logo {
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.footer-logo span {
+    color: var(--lime);
+}
+
+.footer-links {
+    display: flex;
+    gap: 35px;
+}
+
+.footer-links a {
+    font-size: 11px;
+    opacity: .75;
+}
+
+.footer-bottom {
+    margin-top: 90px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.15);
+
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 10px;
+    opacity: .5;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:900px) {
+
+    header {
+        height: 68px;
+    }
+
+    .nav {
+        padding: 0 20px;
+    }
+
+    .menu-button {
+        display: block;
+        color: var(--navy);
+    }
+
+    .nav-menu {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+
+        background: white;
+
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+
+        padding: 25px 25px;
+
+        gap: 22px;
+    }
+
+    .nav-menu.active {
+        display: flex;
+    }
+
+    .dropdown-menu {
+        position: static;
+        display: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+
+        margin-top: 10px;
+    }
+
+    .nav-dropdown:hover .dropdown-menu {
+        display: block;
+    }
+
+    .hero {
+        padding: 130px 25px 80px;
+    }
+
+    .hero h1 {
+        letter-spacing: -5px;
+    }
+
+    .section {
+        padding: 80px 25px;
+    }
+
+    .section-header {
+        display: block;
+    }
+
+    .more {
+        display: inline-block;
+        margin-top: 20px;
+    }
+
+    .news-grid,
+    .service-grid,
+    .esg-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-grid,
+    .ir-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card {
+        min-height: 240px;
+    }
+
+    .footer-top {
+        display: block;
+    }
+
+    .footer-links {
+        margin-top: 30px;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .footer-bottom {
+        display: block;
+    }
+
+    .footer-bottom span {
+        display: block;
+        margin-top: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+<nav class="nav">
+
+<a href="#home" class="logo">
+    Avodo<span>●</span>
+</a>
+
+<button class="menu-button" onclick="toggleMenu()">☰</button>
+
+<div class="nav-menu" id="navMenu">
+
+    <div class="nav-dropdown">
+        <span>COMPANY</span>
+
+        <div class="dropdown-menu">
+            <a href="#company">INTRODUCTION</a>
+            <a href="#company">HISTORY</a>
+            <a href="#company">BRANDING</a>
+            <a href="#company">BUSINESS</a>
+        </div>
+    </div>
+
+    <!-- SM의 ARTIST 위치를 SERVICES로 변경 -->
+    <div class="nav-dropdown">
+        <span>SERVICES</span>
+
+        <div class="dropdown-menu">
+            <a href="#services">AI SERVICES</a>
+            <a href="#projects">PROJECTS</a>
+            <a href="#services">TECHNOLOGY</a>
+        </div>
+    </div>
+
+    <div class="nav-dropdown">
+        <span>IR</span>
+
+        <div class="dropdown-menu">
+            <a href="#ir">IR SUMMARY</a>
+            <a href="#ir">FINANCIAL INFORMATION</a>
+            <a href="#ir">INVESTOR INFORMATION</a>
+        </div>
+    </div>
+
+    <div class="nav-dropdown">
+        <span>SUSTAINABILITY</span>
+
+        <div class="dropdown-menu">
+            <a href="#esg">ESG</a>
+            <a href="#esg">ENVIRONMENTAL</a>
+            <a href="#esg">SOCIAL</a>
+            <a href="#esg">GOVERNANCE</a>
+        </div>
+    </div>
+
+    <a href="#news">NEWSROOM</a>
+
+    <a href="#careers">CAREERS</a>
+
+</div>
+
+</nav>
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<main>
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<div class="hero-small">
+    FUTURE AX COMPANY
+</div>
+
+<h1>
+    AVODO<br>
+    <span>AI</span><br>
+    COMPANY
+</h1>
+
+<p class="hero-description">
+    Building the future with AI.<br>
+    Avodo Company develops intelligent digital
+    experiences, services and technologies for
+    the next generation.
+</p>
+
+</div>
+
+<div class="hero-scroll">
+    SCROLL TO EXPLORE ↓
+</div>
+
+</section>
+
+
+<!-- =========================
+     COMPANY
+========================= -->
+
+<section class="section company" id="company">
+
+<div class="section-header">
+<div>
+    <div class="section-label">ABOUT AVODO</div>
+    <h2 class="section-title">THE FUTURE<br>OF AX.</h2>
+</div>
+</div>
+
+<div class="company-content">
+
+<p>
+    Avodo Company is a Future AX Company
+    focused on artificial intelligence,
+    digital innovation and human-centered
+    technology.
+</p>
+
+<p>
+    우리는 AI를 단순한 기술이 아닌
+    새로운 경험과 서비스를 만들어내는
+    핵심 인프라로 바라봅니다.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     NEWS
+========================= -->
+
+<section class="section news" id="news">
+
+<div class="section-header">
+
+<div>
+    <div class="section-label">AVODO COMPANY</div>
+    <h2 class="section-title">NEWS</h2>
+</div>
+
+<a href="#news" class="more">
+    VIEW ALL +
+</a>
+
+</div>
+
+<div class="news-grid" id="newsContainer">
+
+    <!-- Google Sheets 데이터가 여기에 들어갑니다 -->
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     SERVICES
+========================= -->
+
+<section class="section services" id="services">
+
+<div class="section-header">
+
+<div>
+    <div class="section-label">WHAT WE DO</div>
+    <h2 class="section-title">SERVICES</h2>
+</div>
+
+</div>
+
+<div class="service-grid">
+
+<div class="service-card">
+    <div class="service-number">01</div>
+    <h3>AI TECHNOLOGY</h3>
+    <p>
+        Artificial intelligence based
+        technologies and intelligent systems.
+    </p>
+</div>
+
+<div class="service-card">
+    <div class="service-number">02</div>
+    <h3>DIGITAL SERVICES</h3>
+    <p>
+        Creating digital services that
+        connect technology and people.
+    </p>
+</div>
+
+<div class="service-card">
+    <div class="service-number">03</div>
+    <h3>AI EXPERIENCE</h3>
+    <p>
+        New experiences powered by
+        artificial intelligence.
+    </p>
+</div>
+
+<div class="service-card">
+    <div class="service-number">04</div>
+    <h3>AX SOLUTIONS</h3>
+    <p>
+        Transforming ideas and businesses
+        through AI transformation.
+    </p>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     PROJECTS
+========================= -->
+
+<section class="section projects" id="projects">
+
+<div class="section-header">
+
+<div>
+    <div class="section-label">AVODO LAB</div>
+    <h2 class="section-title">PROJECTS</h2>
+</div>
+
+</div>
+
+<div class="project-grid">
+
+<a class="project-card"
+href="https://smilemingi.github.io/"
+target="_blank">
+
+<div>
+    <h3>Avodo Tamagotchi</h3>
+</div>
+
+<div>
+    <p>
+        AI-powered digital companion project.
+    </p>
+</div>
+
+<div class="project-arrow">↗</div>
+
+</a>
+
+
+<a class="project-card"
+href="https://smilemingi.github.io/"
+target="_blank">
+
+<div>
+    <h3>Avodo Fortune</h3>
+</div>
+
+<div>
+    <p>
+        An experimental AI fortune experience.
+    </p>
+</div>
+
+<div class="project-arrow">↗</div>
+
+</a>
+
+
+<a class="project-card"
+href="https://smilemingi.github.io/"
+target="_blank">
+
+<div>
+    <h3>Crocodile Game</h3>
+</div>
+
+<div>
+    <p>
+        Interactive digital game experience.
+    </p>
+</div>
+
+<div class="project-arrow">↗</div>
+
+</a>
+
+
+<a class="project-card"
+href="https://smilemingi.github.io/"
+target="_blank">
+
+<div>
+    <h3>Avodo Math Man</h3>
+</div>
+
+<div>
+    <p>
+        Educational technology experiment.
+    </p>
+</div>
+
+<div class="project-arrow">↗</div>
+
+</a>
+
+
+<a class="project-card"
+href="https://sites.google.com/"
+target="_blank">
+
+<div>
+    <h3>K-Master</h3>
+</div>
+
+<div>
+    <p>
+        Korean learning and digital education project.
+    </p>
+</div>
+
+<div class="project-arrow">↗</div>
+
+</a>
+
+
+<a class="project-card"
+href="https://smilemingi.github.io/"
+target="_blank">
+
+<div>
+    <h3>World Mingi Tourism</h3>
+</div>
+
+<div>
+    <p>
+        Digital tourism experience project.
+    </p>
+</div>
+
+<div class="project-arrow">↗</div>
+
+</a>
+
+
+<a class="project-card"
+href="https://padlet.com/"
+target="_blank">
+
+<div>
+    <h3>Mingi Hub</h3>
+</div>
+
+<div>
+    <p>
+        Digital community and project hub.
+    </p>
+</div>
+
+<div class="project-arrow">↗</div>
+
+</a>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     ESG
+========================= -->
+
+<section class="section esg" id="esg">
+
+<div class="section-header">
+
+<div>
+    <div class="section-label">SUSTAINABILITY</div>
+    <h2 class="section-title">ESG</h2>
+</div>
+
+</div>
+
+<div class="esg-grid">
+
+<div class="esg-card">
+
+<h3>ENVIRONMENTAL</h3>
+
+<p>
+    AI와 디지털 기술을 활용하여
+    환경 문제 해결에 기여하고
+    지속 가능한 기술 생태계를
+    만들어갑니다.
+</p>
+
+</div>
+
+
+<div class="esg-card">
+
+<h3>SOCIAL</h3>
+
+<p>
+    기술의 접근성을 높이고
+    AI를 통해 더 많은 사람들이
+    새로운 기회를 얻을 수 있도록
+    노력합니다.
+</p>
+
+</div>
+
+
+<div class="esg-card">
+
+<h3>GOVERNANCE</h3>
+
+<p>
+    투명하고 책임 있는 기술 개발과
+    신뢰할 수 있는 AI 생태계를
+    구축합니다.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     IR
+========================= -->
+
+<section class="section ir" id="ir">
+
+<div class="section-header">
+
+<div>
+    <div class="section-label">INVESTOR RELATIONS</div>
+    <h2 class="section-title">IR<br>SUMMARY</h2>
+</div>
+
+</div>
+
+<div class="ir-grid">
+
+<div class="ir-box">
+
+<h3>COMPANY</h3>
+
+<p>
+    Avodo Company의 기업 정보와
+    사업 방향을 확인할 수 있습니다.
+</p>
+
+<a href="#company" class="ir-button">
+    COMPANY INFO →
+</a>
+
+</div>
+
+
+<div class="ir-box">
+
+<h3>BUSINESS</h3>
+
+<p>
+    AI Technology, Digital Services,
+    AX Solutions 등 Avodo의
+    사업 영역을 확인하세요.
+</p>
+
+<a href="#services" class="ir-button">
+    BUSINESS →
+</a>
+
+</div>
+
+
+<div class="ir-box">
+
+<h3>FINANCIAL</h3>
+
+<p>
+    재무정보 및 주요 경영지표를
+    공개하는 공간입니다.
+</p>
+
+<a href="#" class="ir-button"
+onclick="alert('재무정보 페이지는 추후 연결됩니다.')">
+    VIEW →
+</a>
+
+</div>
+
+
+<div class="ir-box">
+
+<h3>INVESTOR</h3>
+
+<p>
+    투자자 및 파트너를 위한
+    IR 정보를 제공합니다.
+</p>
+
+<a href="mailto:supermingi10171@gmail.com"
+class="ir-button">
+    IR CONTACT →
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================
+     CAREERS
+========================= -->
+
+<section class="section company" id="careers">
+
+<div class="section-header">
+
+<div>
+    <div class="section-label">JOIN AVODO</div>
+    <h2 class="section-title">CAREERS</h2>
+</div>
+
+</div>
+
+<div class="company-content">
+
+<p>
+    Build the future with us.
+</p>
+
+<p>
+    Avodo는 AI와 기술을 통해 새로운
+    미래를 만들어가는 사람들과 함께합니다.
+</p>
+
+<a href="mailto:supermingi10171@gmail.com"
+class="ir-button">
+    CONTACT AVODO →
+</a>
+
+</div>
+
+</section>
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+<div class="footer-top">
+
+<div class="footer-logo">
+    Avodo<span>●</span>
+</div>
+
+<div class="footer-links">
+
+<a href="#company">COMPANY</a>
+<a href="#services">SERVICES</a>
+<a href="#ir">IR</a>
+<a href="#esg">ESG</a>
+<a href="#news">NEWSROOM</a>
+<a href="#careers">CAREERS</a>
+
+</div>
+
+</div>
+
+<div class="footer-bottom">
+
+<span>
+    AVODO COMPANY
+</span>
+
+<span>
+    © 2026 AVODO COMPANY. ALL RIGHTS RESERVED.
+</span>
+
+</div>
+
+</footer>
+
+
+<script>
+
+/* =========================
+   MOBILE MENU
+========================= */
+
+function toggleMenu() {
+
+    document
+        .getElementById("navMenu")
+        .classList.toggle("active");
+
+}
+
+
+/* =========================
+   GOOGLE SHEETS NEWS
+=========================
+
+   Google Sheet에 아래처럼 작성하세요.
+
+   A열 = 날짜
+   B열 = 카테고리
+   C열 = 제목
+   D열 = 링크
+
+   예:
+
+   2026.08.18 | COMPANY | Avodo AI 신규 프로젝트 공개 | https://...
+
+*/
+
+
+const GOOGLE_SHEET_ID = "YOUR_GOOGLE_SHEET_ID";
+
+const GOOGLE_SHEET_GID = "0";
+
+
+async function loadNews() {
+
+    const container =
+        document.getElementById("newsContainer");
+
+    /*
+      Google Visualization API를 이용해서
+      공개된 Google Sheet 데이터를 가져옵니다.
+    */
+
+    if (GOOGLE_SHEET_ID === "YOUR_GOOGLE_SHEET_ID") {
+
+        container.innerHTML = `
+
+            <article class="news-card">
+
+                <div class="news-category">
+                    COMPANY
+                </div>
+
+                <h3>
+                    Avodo Company News
+                </h3>
+
+                <div class="news-date">
+                    Google Sheets를 연결하면
+                    이 영역이 자동으로 업데이트됩니다.
+                </div>
+
+            </article>
+
+            <article class="news-card">
+
+                <div class="news-category">
+                    AI
+                </div>
+
+                <h3>
+                    Building the Future with AI
+                </h3>
+
+                <div class="news-date">
+                    AVODO AI COMPANY
+                </div>
+
+            </article>
+
+            <article class="news-card">
+
+                <div class="news-category">
+                    AVODO LAB
+                </div>
+
+                <h3>
+                    New projects are coming.
+                </h3>
+
+                <div class="news-date">
+                    AVODO COMPANY
+                </div>
+
+            </article>
+
+        `;
+
+        return;
+    }
+
+
+    const url =
+        `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:json&gid=${GOOGLE_SHEET_GID}`;
+
+
+    try {
+
+        const response =
+            await fetch(url);
+
+        const text =
+            await response.text();
+
+        /*
+          Google Visualization API가
+          JSON 앞뒤에 붙이는 문자열 제거
+        */
+
+        const json =
+            JSON.parse(
+                text.substring(
+                    text.indexOf("{"),
+                    text.lastIndexOf("}") + 1
+                )
+            );
+
+
+        const rows =
+            json.table.rows;
+
+
+        container.innerHTML = "";
+
+
+        rows.slice(0, 6).forEach(row => {
+
+            const cells =
+                row.c || [];
+
+            const date =
+                cells[0]?.v || "";
+
+            const category =
+                cells[1]?.v || "NEWS";
+
+            const title =
+                cells[2]?.v || "Avodo Company News";
+
+            const link =
+                cells[3]?.v || "#";
+
+
+            const card =
+                document.createElement("a");
+
+            card.className = "news-card";
+
+            card.href = link;
+
+            if (link !== "#") {
+                card.target = "_blank";
+                card.rel = "noopener noreferrer";
+            }
+
+
+            card.innerHTML = `
+
+                <div class="news-category">
+                    ${escapeHTML(category)}
+                </div>
+
+                <h3>
+                    ${escapeHTML(title)}
+                </h3>
+
+                <div class="news-date">
+                    ${escapeHTML(date)}
+                </div>
+
+            `;
+
+
+            container.appendChild(card);
+
+        });
+
+    }
+
+    catch(error) {
+
+        console.error(
+            "Google Sheets error:",
+            error
+        );
+
+        container.innerHTML = `
+
+            <article class="news-card">
+
+                <div class="news-category">
+                    ERROR
+                </div>
+
+                <h3>
+                    NEWS를 불러오지 못했습니다.
+                </h3>
+
+                <div class="news-date">
+                    Google Sheet 공개 설정을 확인해주세요.
+                </div>
+
+            </article>
+
+        `;
+
+    }
+
+}
+
+
+/* =========================
+   HTML ESCAPE
+========================= */
+
+function escapeHTML(value) {
+
+    return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+
+}
+
+
+/* =========================
+   START
+========================= */
+
+loadNews();
+
+</script>
+
+</body>
+</html>
